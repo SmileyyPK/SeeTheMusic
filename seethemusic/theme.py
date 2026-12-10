@@ -150,8 +150,11 @@ def note(text: str, color: str = DIM) -> QLabel:
     return label
 
 
-def brand_bar(name: str, subtitle: str) -> QWidget:
-    """Ikona, nazwa z czerwoną kropką i drobna etykieta po prawej (jak BrandBar w Swifcie)."""
+def brand_bar(name: str, subtitle: str, on_subtitle: Optional[Callable[[], None]] = None) -> QWidget:
+    """Ikona, nazwa z czerwoną kropką i drobna etykieta po prawej (jak BrandBar w Swifcie).
+
+    Z on_subtitle etykieta jest klikalna (np. numer wersji sprawdza aktualizacje); dostępna jako bar.subtitle.
+    """
     bar = QWidget()
     bar.setStyleSheet("background: transparent;")
     row = QHBoxLayout(bar)
@@ -164,8 +167,43 @@ def brand_bar(name: str, subtitle: str) -> QWidget:
     title.setFont(sans(16, QFont.Bold))
     row.addWidget(title)
     row.addStretch(1)
-    row.addWidget(mono_label(subtitle, DIM))
+    if on_subtitle is None:
+        bar.subtitle = mono_label(subtitle, DIM)
+    else:
+        bar.subtitle = QPushButton(subtitle.upper())
+        bar.subtitle.setCursor(Qt.PointingHandCursor)
+        bar.subtitle.setFont(mono(11, QFont.Medium))
+        bar.subtitle.setStyleSheet(f"""
+            QPushButton {{ color: {DIM}; background: transparent; border: none; padding: 0; letter-spacing: 1px; }}
+            QPushButton:hover {{ color: {RED}; }}""")
+        bar.subtitle.clicked.connect(on_subtitle)
+    row.addWidget(bar.subtitle)
     return bar
+
+
+def update_banner(on_download: Callable[[], None], on_dismiss: Callable[[], None]) -> QFrame:
+    """Pasek „nowa wersja”: tekst ustawia się przez banner.label.setText()."""
+    banner = QFrame()
+    banner.setObjectName("update")
+    banner.setStyleSheet(f"QFrame#update {{ background: {RED_SOFT}; border: 1px solid {RED_LINE}; border-radius: 12px; }}"
+                         f"QFrame#update QLabel {{ background: transparent; color: {TEXT}; }}")
+    row = QHBoxLayout(banner)
+    row.setContentsMargins(14, 8, 8, 8)
+    row.setSpacing(6)
+    banner.label = QLabel()
+    banner.label.setFont(sans(13, QFont.Bold))
+    row.addWidget(banner.label, 1)
+    row.addWidget(primary_button("Pobierz", on_download))
+    later = QPushButton("×")
+    later.setCursor(Qt.PointingHandCursor)
+    later.setToolTip("Później")
+    later.setStyleSheet(f"""
+        QPushButton {{ color: {MUTED}; background: transparent; border: none; padding: 4px 8px; font-size: 16px; }}
+        QPushButton:hover {{ color: {TEXT}; }}""")
+    later.clicked.connect(on_dismiss)
+    row.addWidget(later)
+    banner.hide()
+    return banner
 
 
 def page_title(title: str, subtitle: str) -> QWidget:

@@ -8,12 +8,12 @@ from pathlib import Path
 from typing import Optional
 
 from PIL.ImageQt import ImageQt
-from PySide6.QtCore import QObject, Qt, Signal
-from PySide6.QtGui import QFont, QKeySequence, QPixmap, QShortcut
+from PySide6.QtCore import QObject, Qt, QTimer, QUrl, Signal
+from PySide6.QtGui import QDesktopServices, QFont, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (QApplication, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QScrollArea,
                                QSizePolicy, QVBoxLayout, QWidget)
 
-from . import __version__, theme
+from . import APP_NAME, REPO, __version__, theme, updates
 from .analysis import Analysis, AudioError, analyze_file, read_tags
 from .poster import FORMATS, STYLES, build, export, render_image, size_px
 from .theme import BG, BG_2, DIM, ERROR_TEXT, LINE, LINE_2, MUTED, PANEL, RED, TEXT, Section, Segments
@@ -26,6 +26,7 @@ class Bridge(QObject):
     analyzed = Signal(object, object, object)  # ścieżka, Analysis, TrackInfo
     failed = Signal(str)
     saved = Signal(str)
+    update_checked = Signal(object, object, bool)  # Release | None, błąd | None, ręcznie?
 
 
 class DropZone(QFrame):
@@ -101,6 +102,8 @@ class MainWindow(QWidget):
         self.bridge.analyzed.connect(self._analyzed)
         self.bridge.failed.connect(self._failed)
         self.bridge.saved.connect(lambda text: self._status(text))
+        self.bridge.update_checked.connect(self._update_checked)
+        self.update_release: Optional[updates.Release] = None
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
@@ -117,6 +120,32 @@ class MainWindow(QWidget):
         for key, action in (("Ctrl+O", self.pick_file), ("Ctrl+S", lambda: self.save("png"))):
             QShortcut(QKeySequence(key), self, activated=action)
         self._update_controls()
+        if updates.auto_check_allowed():
+            QTimer.singleShot(3000, self.check_updates)
+
+    # ---------- aktualizacje ----------
+
+    def check_updates(self, manual: bool = False) -> None:
+        if manual:
+            self._status("Sprawdzam aktualizacje…")
+        updates.check_in_background(REPO, APP_NAME, __version__,
+                                    lambda found, error: self.bridge.update_checked.emit(found, error, manual))
+
+    def _update_checked(self, found: Optional[updates.Release], error: Optional[str], manual: bool) -> None:
+        if found:
+            self.update_release = found
+            self.update_banner.label.setText(f"Nowa wersja {found.version} jest gotowa")
+            self.update_banner.show()
+        if manual:
+            if found:
+                self._status(f"Jest nowa wersja {found.version}")
+            else:
+                self._status(error or f"Masz najnowszą wersję ({__version__})", error=bool(error))
+
+    def _download_update(self) -> None:
+        if self.update_release:
+            QDesktopServices.openUrl(QUrl(self.update_release.download_url))
+        self.update_banner.hide()
 
     # ---------- panel boczny ----------
 
@@ -133,7 +162,10 @@ class MainWindow(QWidget):
         col = QVBoxLayout(inner)
         col.setContentsMargins(24, 18, 24, 24)
         col.setSpacing(22)
-        col.addWidget(theme.brand_bar("See The Music", f"v{__version__}"))
+        col.addWidget(theme.brand_bar("See The Music", f"v{__version__}",  # klik: sprawdź aktualizacje
+                                      on_subtitle=lambda: self.check_updates(manual=True)))
+        self.update_banner = theme.update_banner(self._download_update, lambda: self.update_banner.hide())
+        col.addWidget(self.update_banner)
         col.addWidget(theme.page_title("Plakat z muzyki", "Tempo, tonacja i energia utworu jako krajobraz do druku."))
         self.drop = DropZone(self.pick_file)
         col.addWidget(self.drop)

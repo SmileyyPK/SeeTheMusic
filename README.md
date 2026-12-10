@@ -42,6 +42,7 @@
 | **4** | Zapisujesz **PNG albo PDF w 300 dpi** do drukarni albo **SVG**, który da się powiększyć do dowolnego rozmiaru. |
 
 Ten sam utwór zawsze daje ten sam plakat. Wszystko liczy się na Twoim komputerze, bez internetu.
+O nowej wersji aplikacja powie sama: nad ustawieniami pojawi się pasek z przyciskiem **Pobierz**.
 
 ## Spis treści
 
@@ -149,7 +150,10 @@ python -m seethemusic utwor.mp3 -o plakat.svg --wariant 3 --tytul "Inny tytuł"
 
 ## Prywatność
 
-- 🌐 **Zero połączeń sieciowych.** Utwór jest analizowany tylko na Twoim komputerze i nigdzie nie jest wysyłany.
+- 🎵 **Utwór nie opuszcza komputera.** Jest analizowany lokalnie i nigdzie nie jest wysyłany.
+- 🌐 **Jedyne połączenie: sprawdzenie aktualizacji** przy starcie. To jedno zapytanie do `api.github.com`
+  o najnowsze wydanie, bez żadnych Twoich danych. Kliknięcie numeru wersji obok nazwy sprawdza od razu.
+  Automatyczne sprawdzanie wyłączysz zmienną środowiskową `SMILEYY_NO_UPDATE_CHECK=1`.
 - 📂 See The Music nie zapisuje ustawień ani historii. Powstają tylko pliki, które sam zapiszesz.
 
 ## Rozwiązywanie problemów
@@ -197,8 +201,12 @@ seethemusic/
 ├── app.py         // okno (PySide6): przeciąganie, podgląd, ustawienia, zapis
 ├── cli.py         // wersja w terminalu
 ├── theme.py       // czarno-czerwony motyw okna (jak w innych moich aplikacjach)
+├── updates.py     // sprawdzanie aktualizacji (GitHub Releases)
 └── assets/        // ikona, czcionki Space Grotesk i JetBrains Mono (OFL)
 ```
+
+**Aktualizacje.** `updates.py` w osobnym wątku pobiera `releases/latest` z API GitHuba i porównuje numer wersji
+z tagiem, z którego zbudowano aplikację. Uruchomiona ze źródeł sprawdza tylko po kliknięciu numeru wersji.
 
 **Wczytanie.** [soundfile](https://github.com/bastibe/python-soundfile) (libsndfile) czyta MP3, WAV, FLAC, OGG
 i AIFF. Dźwięk jest zamieniany na mono 22 050 Hz i dzielony na ramki po 2048 próbek co 512 (ok. 43 ramki na

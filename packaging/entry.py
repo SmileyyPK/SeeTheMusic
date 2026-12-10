@@ -10,10 +10,14 @@ if os.environ.get("SMOKE_TEST"):  # CI: czy spakowana aplikacja ma moduły, czci
     import soundfile as sf
     from PySide6.QtWidgets import QApplication
 
-    from seethemusic import __version__, theme
+    import certifi
+
+    from seethemusic import __version__, theme, updates  # noqa: F401
     from seethemusic.analysis import SR, analyze_signal
     from seethemusic.poster import build, render_image
 
+    if not os.path.exists(certifi.where()):
+        sys.exit("Brak certyfikatów certifi (sprawdzanie aktualizacji)")
     t = np.arange(SR * 6) / SR
     signal = (np.sin(2 * np.pi * 261.6 * t) + np.sin(2 * np.pi * 329.6 * t)).astype(np.float32) * 0.3
     buffer = io.BytesIO()

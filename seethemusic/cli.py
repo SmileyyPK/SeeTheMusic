@@ -1,7 +1,7 @@
-"""Pejzaż w terminalu: analiza utworu i zapis plakatu bez okna.
+"""See The Music w terminalu: analiza utworu i zapis plakatu bez okna.
 
-    python -m pejzaz utwor.mp3                      # plakat obok utworu (PNG, A3)
-    python -m pejzaz utwor.mp3 -o plakat.pdf --format A2 --styl noc
+    python -m seethemusic utwor.mp3                      # plakat obok utworu (PNG, A3)
+    python -m seethemusic utwor.mp3 -o plakat.pdf --format A2 --styl noc
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from .poster import FORMATS, STYLES, build, export, size_px
 
 
 def parse(argv: list[str]) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(prog="pejzaz", description="Plakat z utworu muzycznego: tempo, tonacja, energia.")
+    parser = argparse.ArgumentParser(prog="seethemusic", description="Plakat z utworu muzycznego: tempo, tonacja, energia.")
     parser.add_argument("utwor", type=Path, help="plik MP3, WAV, FLAC, OGG albo AIFF")
     parser.add_argument("-o", "--wyjscie", type=Path, help="plik wynikowy: .png, .pdf albo .svg")
     parser.add_argument("--format", choices=list(FORMATS), default="A3", help="rozmiar plakatu (domyślnie A3)")

@@ -7,7 +7,7 @@ import pytest
 if sys.platform != "darwin":
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")  # CI: okna bez ekranu
 
-from pejzaz.analysis import SR
+from seethemusic.analysis import SR
 
 
 def tones(freqs, seconds=20, amplitude=0.5):
@@ -28,7 +28,7 @@ def clicks(bpm, seconds=20, amplitude=0.8, seed=0):
 def qapp():
     from PySide6.QtWidgets import QApplication
 
-    from pejzaz import theme
+    from seethemusic import theme
     app = QApplication.instance() or QApplication([])
     theme.apply(app)
     return app

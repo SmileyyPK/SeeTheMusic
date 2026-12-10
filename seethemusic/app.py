@@ -1,4 +1,4 @@
-"""Okno Pejzażu: przeciągasz utwór, oglądasz podgląd plakatu i zapisujesz go do druku."""
+"""Okno See The Music: przeciągasz utwór, oglądasz podgląd plakatu i zapisujesz go do druku."""
 
 from __future__ import annotations
 
@@ -87,7 +87,7 @@ class Preview(QLabel):
 class MainWindow(QWidget):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("Pejzaż – plakat z muzyki")
+        self.setWindowTitle("See The Music – plakat z muzyki")
         self.setWindowIcon(theme.app_icon())
         self.resize(1180, 820)
         self.setMinimumSize(980, 700)
@@ -133,7 +133,7 @@ class MainWindow(QWidget):
         col = QVBoxLayout(inner)
         col.setContentsMargins(24, 18, 24, 24)
         col.setSpacing(22)
-        col.addWidget(theme.brand_bar("Pejzaż", f"v{__version__}"))
+        col.addWidget(theme.brand_bar("See The Music", f"v{__version__}"))
         col.addWidget(theme.page_title("Plakat z muzyki", "Tempo, tonacja i energia utworu jako krajobraz do druku."))
         self.drop = DropZone(self.pick_file)
         col.addWidget(self.drop)
@@ -181,7 +181,7 @@ class MainWindow(QWidget):
             self.stats[key] = value
             grid.addLayout(cell, i // 2, i % 2)
         s.add(grid_box)
-        self.mood_note = theme.note("Wybierz utwór, a Pejzaż policzy jego tempo, tonację, energię i nastrój.")
+        self.mood_note = theme.note("Wybierz utwór, a See The Music policzy jego tempo, tonację, energię i nastrój.")
         s.add(theme.padded(self.mood_note, 10, 10))
         col.addWidget(s)
         col.addStretch(1)
@@ -331,7 +331,7 @@ class MainWindow(QWidget):
 
 def run(argv: Optional[list[str]] = None) -> int:
     qt = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
-    qt.setApplicationName("Pejzaż")
+    qt.setApplicationName("See The Music")
     theme.apply(qt)
     qt.setWindowIcon(theme.app_icon())
     window = MainWindow()

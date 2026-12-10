@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from pejzaz.analysis import SR, AudioError, analyze_file, analyze_signal, read_tags, resample
+from seethemusic.analysis import SR, AudioError, analyze_file, analyze_signal, read_tags, resample
 from tests.conftest import clicks, tones
 
 

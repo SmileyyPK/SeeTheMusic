@@ -3,8 +3,8 @@ import xml.etree.ElementTree as ET
 import pytest
 from PIL import Image
 
-from pejzaz import poster
-from pejzaz.analysis import analyze_signal
+from seethemusic import poster
+from seethemusic.analysis import analyze_signal
 from tests.conftest import clicks, tones
 
 

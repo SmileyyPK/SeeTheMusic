@@ -313,7 +313,7 @@ def build(a: Analysis, title: str, artist: str, width: float, height: float, sty
         scene.add(Text(x, stat_y - H * 0.022, label.upper(), "mono", W * 0.0135, p.muted, spacing=0.12))
         vsize = fit_size(value, "bold", W * 0.03, col - W * 0.012)
         scene.add(Text(x, stat_y + H * 0.008, value, "bold", vsize, p.ink))
-    scene.add(Text(art_x, H - m * 0.45, "PEJZAŻ · PLAKAT Z MUZYKI", "mono", W * 0.0105, p.muted, spacing=0.14))
+    scene.add(Text(art_x, H - m * 0.45, "SEE THE MUSIC · PLAKAT Z MUZYKI", "mono", W * 0.0105, p.muted, spacing=0.14))
     scene.add(Text(art_x + art_w, H - m * 0.45, a.mood_description.upper(), "mono", W * 0.0105, p.accent,
                    anchor="end", spacing=0.14))
     return scene

@@ -1,28 +1,29 @@
 <p align="center">
-  <img src="docs/icon.svg" width="128" height="128" alt="Ikona Pejzażu">
+  <img src="docs/icon.svg" width="128" height="128" alt="Ikona See The Music">
 </p>
 
-<h1 align="center">Pejzaż</h1>
+<h1 align="center">See The Music</h1>
 
 <p align="center">
   <b>Utwór muzyczny jako abstrakcyjny plakat do druku.</b><br>
-  Pejzaż słucha piosenki, liczy jej tempo, tonację, energię i nastrój, i rysuje z nich krajobraz: góry z dźwięku, słońce w najgłośniejszym momencie.
+  See The Music słucha piosenki, liczy jej tempo, tonację, energię i nastrój, i rysuje z nich krajobraz: góry z dźwięku, słońce w najgłośniejszym momencie.
 </p>
 
 <p align="center">
-  <a href="https://github.com/SmileyyPK/Pejzaz/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/Pejzaz?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
+  <a href="https://github.com/SmileyyPK/SeeTheMusic/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/SeeTheMusic?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
   <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%2B%20Intel-111?logo=apple" alt="macOS">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 i 11">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/numpy-analiza-013243?logo=numpy&logoColor=white" alt="numpy">
   <img src="https://img.shields.io/badge/druk-300%20dpi%20%2B%20SVG-ff2a3d" alt="300 dpi i SVG">
   <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
-  <a href="https://github.com/SmileyyPK/Pejzaz/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/Pejzaz/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
+  <a href="https://github.com/SmileyyPK/SeeTheMusic/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/SeeTheMusic/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-blue" alt="Licencja MIT"></a>
 </p>
 
 <p align="center">
-  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · wszystkie moje aplikacje w jednym miejscu
+  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · wszystkie moje aplikacje w jednym miejscu<br>
+  <sub>Dawniej „Pejzaż”.</sub>
 </p>
 
 <p align="center">
@@ -36,7 +37,7 @@
 | Krok | Co się dzieje |
 |:---:|---|
 | **1** | Przeciągasz utwór (MP3, WAV, FLAC, OGG, AIFF) do okna. Tytuł i wykonawca same się wczytują z tagów. |
-| **2** | Pejzaż w kilka sekund liczy **tempo, tonację, energię, jasność, dynamikę i nastrój** i pokazuje plakat. |
+| **2** | See The Music w kilka sekund liczy **tempo, tonację, energię, jasność, dynamikę i nastrój** i pokazuje plakat. |
 | **3** | Wybierasz styl (Auto, Noc, Papier, Neon), format (A4–A2, 50×70 cm) i wariant. |
 | **4** | Zapisujesz **PNG albo PDF w 300 dpi** do drukarni albo **SVG**, który da się powiększyć do dowolnego rozmiaru. |
 
@@ -79,28 +80,28 @@ Ten sam utwór zawsze daje ten sam plakat. Wszystko liczy się na Twoim komputer
 
 ## 📥 Pobierz
 
-Gotowe wersje, bez instalowania Pythona, są w [Releases](https://github.com/SmileyyPK/Pejzaz/releases/latest)
+Gotowe wersje, bez instalowania Pythona, są w [Releases](https://github.com/SmileyyPK/SeeTheMusic/releases/latest)
 i na stronie [smileyypk.github.io](https://smileyypk.github.io):
 
 | System | Plik |
 |---|---|
-| macOS – Apple Silicon (M1 i nowsze) | [Pejzaz-macOS-AppleSilicon.zip](https://github.com/SmileyyPK/Pejzaz/releases/latest/download/Pejzaz-macOS-AppleSilicon.zip) |
-| macOS – Intel | [Pejzaz-macOS-Intel.zip](https://github.com/SmileyyPK/Pejzaz/releases/latest/download/Pejzaz-macOS-Intel.zip) |
-| Windows 10 i 11 | [Pejzaz-Windows.exe](https://github.com/SmileyyPK/Pejzaz/releases/latest/download/Pejzaz-Windows.exe) |
+| macOS – Apple Silicon (M1 i nowsze) | [SeeTheMusic-macOS-AppleSilicon.zip](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-macOS-AppleSilicon.zip) |
+| macOS – Intel | [SeeTheMusic-macOS-Intel.zip](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-macOS-Intel.zip) |
+| Windows 10 i 11 | [SeeTheMusic-Windows.exe](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-Windows.exe) |
 
 ## Pierwsze uruchomienie
 
 1. **Ostrzeżenie systemu.** Aplikacja nie jest podpisana płatnym certyfikatem, więc za pierwszym razem:
    na macOS **Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**, na Windowsie
    **Więcej informacji → Uruchom mimo to**.
-2. **macOS:** rozpakuj i przeciągnij `Pejzaz.app` do **Aplikacji**. **Windows:** uruchom `Pejzaz-Windows.exe`
+2. **macOS:** rozpakuj i przeciągnij `SeeTheMusic.app` do **Aplikacji**. **Windows:** uruchom `SeeTheMusic-Windows.exe`
    (jeden plik, bez instalatora).
 3. Przeciągnij utwór do okna albo kliknij **Wybierz plik…**.
 
 ## Jak używać
 
 <p align="center">
-  <img src="docs/screenshot.jpg" alt="Okno Pejzażu: po lewej utwór, ustawienia i dane, po prawej podgląd plakatu">
+  <img src="docs/screenshot.jpg" alt="Okno See The Music: po lewej utwór, ustawienia i dane, po prawej podgląd plakatu">
 </p>
 
 | Sekcja | Co ustawiasz |
@@ -119,9 +120,9 @@ Na dole okna: **SVG (wektor)**, **PDF** i **Zapisz PNG 300 dpi**.
 ## W terminalu
 
 ```bash
-python -m pejzaz utwor.mp3                                  # PNG A3 obok utworu
-python -m pejzaz utwor.mp3 -o plakat.pdf --format A2 --styl noc
-python -m pejzaz utwor.mp3 -o plakat.svg --wariant 3 --tytul "Inny tytuł"
+python -m seethemusic utwor.mp3                                  # PNG A3 obok utworu
+python -m seethemusic utwor.mp3 -o plakat.pdf --format A2 --styl noc
+python -m seethemusic utwor.mp3 -o plakat.svg --wariant 3 --tytul "Inny tytuł"
 ```
 
 | Opcja | Domyślnie | Znaczenie |
@@ -149,7 +150,7 @@ python -m pejzaz utwor.mp3 -o plakat.svg --wariant 3 --tytul "Inny tytuł"
 ## Prywatność
 
 - 🌐 **Zero połączeń sieciowych.** Utwór jest analizowany tylko na Twoim komputerze i nigdzie nie jest wysyłany.
-- 📂 Pejzaż nie zapisuje ustawień ani historii. Powstają tylko pliki, które sam zapiszesz.
+- 📂 See The Music nie zapisuje ustawień ani historii. Powstają tylko pliki, które sam zapiszesz.
 
 ## Rozwiązywanie problemów
 
@@ -158,7 +159,7 @@ python -m pejzaz utwor.mp3 -o plakat.svg --wariant 3 --tytul "Inny tytuł"
   przekonwertuj je najpierw do innego formatu. Utwory chronione DRM nie są obsługiwane.
 
 **Tonacja wydaje się inna, niż podaje nuty**
-- Tonacje równoległe (np. F-dur i d-moll) mają te same dźwięki, więc bywają mylone. Pejzaż pokazuje
+- Tonacje równoległe (np. F-dur i d-moll) mają te same dźwięki, więc bywają mylone. See The Music pokazuje
   **pewność rozpoznania**. Przy niskiej warto traktować tonację jako przybliżenie.
 
 **Tempo wyszło dwa razy większe albo mniejsze**
@@ -170,15 +171,15 @@ python -m pejzaz utwor.mp3 -o plakat.svg --wariant 3 --tytul "Inny tytuł"
 **Wymagania:** Python 3.12.
 
 ```bash
-git clone https://github.com/SmileyyPK/Pejzaz.git
-cd Pejzaz
+git clone https://github.com/SmileyyPK/SeeTheMusic.git
+cd SeeTheMusic
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-python -m pejzaz                   # okno
+python -m seethemusic                   # okno
 python -m pytest                   # testy
 pip install pyinstaller
-python packaging/build.py          # dist/upload/Pejzaz-…
+python packaging/build.py          # dist/upload/SeeTheMusic-…
 ```
 
 Testy (24) generują sztuczne nagrania i sprawdzają: tempo metronomu 80–160 BPM (z dokładnością 2%), tonacje
@@ -190,7 +191,7 @@ wersję w terminalu i okno aplikacji. Budowanie kończy się testem spakowanej a
 ## Jak to działa (architektura)
 
 ```
-pejzaz/
+seethemusic/
 ├── analysis.py    // wczytanie dźwięku, widmo, tempo, tonacja, energia, pasma, nastrój
 ├── poster.py      // plakat jako lista kształtów + rysowanie do PNG/PDF (Pillow) i SVG
 ├── app.py         // okno (PySide6): przeciąganie, podgląd, ustawienia, zapis
@@ -225,13 +226,13 @@ Workflow [`release.yml`](.github/workflows/release.yml) buduje wersje na macOS (
 i Windows, testuje spakowaną aplikację i publikuje pliki w Releases:
 
 ```bash
-git tag v1.0.1
+git tag v1.1.1
 git push --tags
 ```
 
 ## Odinstalowanie
 
-Usuń `Pejzaz.app` z **Aplikacji** albo plik `Pejzaz-Windows.exe`. Pejzaż nie zostawia ustawień ani plików
+Usuń `SeeTheMusic.app` z **Aplikacji** albo plik `SeeTheMusic-Windows.exe`. See The Music nie zostawia ustawień ani plików
 poza plakatami, które zapiszesz.
 
 ## Licencja
@@ -240,7 +241,7 @@ poza plakatami, które zapiszesz.
 
 Czcionki [Space Grotesk](https://github.com/floriankarsten/space-grotesk) i
 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) są na licencji SIL Open Font License
-(pliki licencji w `pejzaz/assets/fonts`).
+(pliki licencji w `seethemusic/assets/fonts`).
 
 ---
 

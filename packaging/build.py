@@ -5,7 +5,7 @@ Użycie (z katalogu głównego repozytorium):
     python packaging/build.py                # platforma wykrywana automatycznie
     python packaging/build.py macOS-Intel    # własna nazwa platformy w nazwie pliku
 
-Wynik trafia do dist/upload/, np. Pejzaz-macOS-AppleSilicon.zip albo Pejzaz-Windows.exe.
+Wynik trafia do dist/upload/, np. SeeTheMusic-macOS-AppleSilicon.zip albo SeeTheMusic-Windows.exe.
 Na GitHubie robi to automatycznie workflow .github/workflows/release.yml
 po wypchnięciu tagu wersji, np. `git tag v1.0.1 && git push --tags`.
 """
@@ -20,13 +20,13 @@ import sys
 from pathlib import Path
 
 # --- ustawienia tej aplikacji ------------------------------------------------
-APP_NAME = "Pejzaz"
+APP_NAME = "SeeTheMusic"
 ENTRY = "packaging/entry.py"
-BUNDLE_ID = "pl.smileyy.pejzaz"
+BUNDLE_ID = "pl.smileyy.seethemusic"
 WINDOWED = True          # False = program konsolowy (okno terminala)
 MENU_BAR_APP = False      # macOS: zwykła aplikacja z oknem i ikoną w Docku
-_PKG = Path(__file__).resolve().parent.parent / "pejzaz"
-EXTRA_ARGS = ['--add-data', f"{_PKG / 'assets'}{os.pathsep}pejzaz/assets",
+_PKG = Path(__file__).resolve().parent.parent / "seethemusic"
+EXTRA_ARGS = ['--add-data', f"{_PKG / 'assets'}{os.pathsep}seethemusic/assets",
               '--collect-binaries', 'soundfile', '--collect-data', '_soundfile_data',
               '--hidden-import', 'PySide6.QtSvg']
 for _module in ("QtNetwork", "QtQml", "QtQuick", "QtSql", "QtTest", "QtOpenGL", "QtOpenGLWidgets", "QtXml",
@@ -36,7 +36,7 @@ MAC_ARGS = []
 WIN_ARGS = []
 # Pliki muzyczne można przeciągnąć na ikonę aplikacji (macOS: „Otwórz za pomocą”).
 MAC_PLIST = {"NSHumanReadableCopyright": "© 2026 Smileyy",
-             "CFBundleDisplayName": "Pejzaż",
+             "CFBundleDisplayName": "See The Music",
              "CFBundleDocumentTypes": [{"CFBundleTypeName": "Audio", "CFBundleTypeRole": "Viewer",
                                         "LSItemContentTypes": ["public.audio"]}]}
 # -----------------------------------------------------------------------------
@@ -50,7 +50,7 @@ IS_WIN = sys.platform == "win32"
 
 def version() -> str:
     ref = os.environ.get("GITHUB_REF_NAME", "")
-    return ref[1:] if ref.startswith("v") else "1.0.0"
+    return ref[1:] if ref.startswith("v") else "1.1.0"
 
 
 def default_platform() -> str:
@@ -78,10 +78,10 @@ def main() -> None:
     shutil.rmtree(DIST, ignore_errors=True)
     shutil.rmtree(ROOT / "build", ignore_errors=True)
     UPLOAD.mkdir(parents=True)
-    (ROOT / "pejzaz" / "_build_version.py").write_text(f'VERSION = "{version()}"\n', encoding="utf-8")
+    (ROOT / "seethemusic" / "_build_version.py").write_text(f'VERSION = "{version()}"\n', encoding="utf-8")
 
     args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-            "--name", APP_NAME, "--icon", ROOT / "pejzaz" / "assets" / ("icon.ico" if IS_WIN else "icon.png"),
+            "--name", APP_NAME, "--icon", ROOT / "seethemusic" / "assets" / ("icon.ico" if IS_WIN else "icon.png"),
             "--specpath", ROOT / "build", *EXTRA_ARGS,
             "--windowed" if WINDOWED else "--console"]
     if IS_MAC:

@@ -1,8 +1,8 @@
 import numpy as np
 import soundfile as sf
 
-from pejzaz.cli import main
-from pejzaz.analysis import SR
+from seethemusic.cli import main
+from seethemusic.analysis import SR
 from tests.conftest import clicks, tones
 
 
@@ -28,8 +28,8 @@ def test_cli_reports_bad_file(tmp_path, capsys):
 
 
 def test_window(qapp, tmp_path):
-    from pejzaz.analysis import analyze_file, read_tags
-    from pejzaz.app import MainWindow
+    from seethemusic.analysis import analyze_file, read_tags
+    from seethemusic.app import MainWindow
     path = song(tmp_path / "Utwór.wav")
     window = MainWindow()
     window.show()

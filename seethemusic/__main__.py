@@ -1,5 +1,5 @@
-"""python -m pejzaz            – okno aplikacji
-python -m pejzaz utwor.mp3  – plakat z terminala (opcje: python -m pejzaz --help)"""
+"""python -m seethemusic            – okno aplikacji
+python -m seethemusic utwor.mp3  – plakat z terminala (opcje: python -m seethemusic --help)"""
 import sys
 
 

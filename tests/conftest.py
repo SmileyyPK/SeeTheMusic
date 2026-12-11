@@ -1,13 +1,25 @@
 import os
 import sys
+import tempfile
 
 import numpy as np
 import pytest
 
 if sys.platform != "darwin":
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")  # CI: okna bez ekranu
+# Testy nigdy nie czytają ani nie nadpisują prawdziwych ustawień użytkownika.
+os.environ["SEETHEMUSIC_CONFIG_DIR"] = tempfile.mkdtemp(prefix="seethemusic-tests-")
 
+from seethemusic import i18n
 from seethemusic.analysis import SR
+
+
+@pytest.fixture(autouse=True)
+def default_language():
+    """Każdy test zaczyna po angielsku (język domyślny) i nie zostawia innego języka kolejnym."""
+    i18n.set_language("en")
+    yield
+    i18n.set_language("en")
 
 
 def tones(freqs, seconds=20, amplitude=0.5):

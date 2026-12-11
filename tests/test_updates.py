@@ -8,7 +8,7 @@ import unittest
 import urllib.error
 from unittest import mock
 
-from seethemusic import updates
+from seethemusic import i18n, updates
 
 
 def fake_opener(payload=None, error=None):
@@ -55,12 +55,18 @@ class CheckTest(unittest.TestCase):
         self.assertIsNone(updates.check("X", "App", "9.0.0", opener=fake_opener(release())))
 
     def test_errors_are_readable(self):
-        cases = [(urllib.error.URLError("offline"), "internet"),
-                 (urllib.error.HTTPError("u", 404, "nf", {}, None), "wydania"),
-                 (urllib.error.HTTPError("u", 403, "rl", {}, None), "ograniczył")]
-        for error, text in cases:
-            with self.subTest(text=text), self.assertRaisesRegex(updates.UpdateError, text):
-                updates.check("X", "App", "1.0.0", opener=fake_opener(error=error))
+        cases = [("en", urllib.error.URLError("offline"), "internet"),
+                 ("en", urllib.error.HTTPError("u", 404, "nf", {}, None), "no releases"),
+                 ("en", urllib.error.HTTPError("u", 403, "rl", {}, None), "limiting"),
+                 ("pl", urllib.error.HTTPError("u", 404, "nf", {}, None), "wydania"),
+                 ("pl", urllib.error.HTTPError("u", 403, "rl", {}, None), "ograniczył")]
+        try:
+            for language, error, text in cases:
+                i18n.set_language(language)
+                with self.subTest(text=text), self.assertRaisesRegex(updates.UpdateError, text):
+                    updates.check("X", "App", "1.0.0", opener=fake_opener(error=error))
+        finally:
+            i18n.set_language("en")
 
     def test_background_check_reports_result_and_never_raises(self):
         results, done = [], threading.Event()

@@ -37,9 +37,17 @@ def test_every_style_renders(analysis, style):
     assert image.size == (300, 424)
     assert len(image.getcolors(maxcolors=100000)) > 50  # gradient, góry, tekst – nie jednolite tło
     texts = [s for s in scene.shapes if isinstance(s, poster.Text)]
-    assert any("BPM" in t.text for t in texts) and any("C-dur" == t.text for t in texts)
+    assert any("BPM" in t.text for t in texts) and any("C major" == t.text for t in texts)
+    assert any("KEY" == t.text for t in texts)
     title = next(t for t in texts if t.font == "bold")
     assert poster.text_width(title.text, "bold", title.size) <= scene.clip[2] + 1
+
+
+def test_poster_texts_in_polish(analysis):
+    from seethemusic import i18n
+    i18n.set_language("pl")
+    texts = [s.text for s in poster.build(analysis, "", "", 1000, 1414).shapes if isinstance(s, poster.Text)]
+    assert {"C-dur", "TONACJA", "Bez tytułu", "SEE THE MUSIC · PLAKAT Z MUZYKI"} <= set(texts)
 
 
 def test_svg_is_valid_and_has_fonts(analysis):

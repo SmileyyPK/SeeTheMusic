@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
+from seethemusic import i18n
 from seethemusic.analysis import SR, AudioError, analyze_file, analyze_signal, read_tags, resample
 from tests.conftest import clicks, tones
 
@@ -11,15 +12,25 @@ def test_tempo(bpm):
     assert analyze_signal(clicks(bpm)).tempo == pytest.approx(bpm, rel=0.02)
 
 
-@pytest.mark.parametrize("notes,name", [
-    ([261.6, 329.6, 392.0], "C-dur"),     # C E G
-    ([220.0, 261.6, 329.6], "a-moll"),    # A C E
-    ([196.0, 246.9, 293.7], "G-dur"),     # G H D
-    ([329.6, 392.0, 493.9], "e-moll"),    # E G H
+@pytest.mark.parametrize("notes,english,polish", [
+    ([261.6, 329.6, 392.0], "C major", "C-dur"),     # C E G
+    ([220.0, 261.6, 329.6], "A minor", "a-moll"),    # A C E
+    ([196.0, 246.9, 293.7], "G major", "G-dur"),     # G H D
+    ([329.6, 392.0, 493.9], "E minor", "e-moll"),    # E G H
 ])
-def test_key(notes, name):
+def test_key(notes, english, polish):
     a = analyze_signal(tones(notes) + clicks(100, amplitude=0.1))
-    assert a.key_name == name
+    assert a.key_name == english
+    i18n.set_language("pl")
+    assert a.key_name == polish
+
+
+def test_key_and_mood_names_follow_language():
+    a = analyze_signal(tones([261.6, 329.6, 392.0]) + clicks(100, amplitude=0.1))
+    a.key, a.minor, a.mood = 10, False, "calm"
+    assert (a.key_name, a.mood_name, a.mood_description) == ("Bb major", "Calm", "gentle and bright")
+    i18n.set_language("pl")
+    assert (a.key_name, a.mood_name, a.mood_description) == ("B-dur", "Spokojny", "łagodny i jasny")
 
 
 def test_energy_and_mood_follow_the_sound():
@@ -58,5 +69,8 @@ def test_files_tags_and_errors(tmp_path):
     tags = read_tags(path)
     assert (tags.artist, tags.title) == ("Zespół", "Piosenka")
     (tmp_path / "zepsuty.mp3").write_bytes(b"to nie jest muzyka")
-    with pytest.raises(AudioError):
+    with pytest.raises(AudioError, match="Couldn't read the file"):
+        analyze_file(tmp_path / "zepsuty.mp3")
+    i18n.set_language("pl")
+    with pytest.raises(AudioError, match="Nie udało się odczytać"):
         analyze_file(tmp_path / "zepsuty.mp3")

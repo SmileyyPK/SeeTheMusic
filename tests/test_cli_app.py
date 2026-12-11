@@ -88,3 +88,29 @@ def test_window_switches_language_and_keeps_the_poster(qapp, tmp_path):
     assert window.stats["key"].text() == "A minor" and window.save_buttons[2].text() == "Save PNG 300 dpi"
     assert Settings.load().language == "en"
     window.close()
+
+
+def test_window_shows_settings(qapp):
+    from seethemusic.app import MainWindow
+    from seethemusic.theme import LINE, RED
+    window = MainWindow()
+    window.show()
+    window.show_settings()
+    assert f"solid {RED};" in window.settings_section.card.styleSheet()
+    window._blink_settings(0)
+    assert f"solid {LINE};" in window.settings_section.card.styleSheet()
+    window.close()
+
+
+def test_hub_arguments_open_the_window(monkeypatch):
+    from seethemusic import __main__ as entry
+    from seethemusic.settings import Settings
+    calls = []
+    monkeypatch.setattr("sys.argv", ["seethemusic", "--language", "pl", "--settings"])
+    monkeypatch.setattr("seethemusic.app.run", lambda open_settings=False: calls.append(open_settings) or 0)
+    monkeypatch.setattr("seethemusic.cli.main", lambda args: calls.append(("cli", args)) or 0)
+    try:
+        assert entry.main() == 0
+        assert calls == [True] and Settings.load().language == "pl"
+    finally:
+        Settings(language="en").save()

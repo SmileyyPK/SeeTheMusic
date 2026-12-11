@@ -138,6 +138,24 @@ class MainWindow(QWidget):
         col.addWidget(self._footer())
         self.root.addWidget(self.content)
 
+    # ---------- SmileyyHub: --settings ----------
+
+    def show_settings(self) -> None:
+        """Ustawienia są w panelu bocznym (sekcja 04): przewijamy do niej i na chwilę podświetlamy kartę."""
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+        self.side_scroll.ensureWidgetVisible(self.settings_section)
+        self._blink_settings(6)
+
+    def _blink_settings(self, left: int) -> None:
+        card = self.settings_section.card
+        border = RED if left % 2 == 0 and left > 0 else LINE
+        card.setStyleSheet(card.styleSheet().replace(f"solid {LINE};", f"solid {border};")
+                           .replace(f"solid {RED};", f"solid {border};"))
+        if left > 0:
+            QTimer.singleShot(260, lambda: self._blink_settings(left - 1))
+
     # ---------- język ----------
 
     def set_language(self, code: str) -> None:
@@ -267,11 +285,13 @@ class MainWindow(QWidget):
         col.addWidget(s)
 
         s = Section("04", t("section.settings"))
+        self.settings_section = s
         self.language_box = theme.menu_field(list(i18n.LANGUAGES.items()), i18n.get_language(), self.set_language)
         s.add_row(t("row.language"), self.language_box)
         col.addWidget(s)
         col.addStretch(1)
         scroll.setWidget(inner)
+        self.side_scroll = scroll
         outer = QVBoxLayout(pane)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.addWidget(scroll)
@@ -417,7 +437,7 @@ class MainWindow(QWidget):
         self.status.setStyleSheet(f"color: {ERROR_TEXT if error else MUTED};")
 
 
-def run(argv: Optional[list[str]] = None) -> int:
+def run(argv: Optional[list[str]] = None, open_settings: bool = False) -> int:
     qt = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
     qt.setApplicationName("See The Music")
     settings = Settings.load()  # bez zapisanego wyboru: angielski
@@ -429,4 +449,6 @@ def run(argv: Optional[list[str]] = None) -> int:
     files = [a for a in (argv or sys.argv)[1:] if Path(a).is_file()]
     if files:  # np. „Otwórz za pomocą” albo przeciągnięcie na ikonę
         window.open(Path(files[0]))
+    if open_settings:
+        QTimer.singleShot(300, window.show_settings)
     return qt.exec()

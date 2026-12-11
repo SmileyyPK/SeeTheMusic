@@ -1,178 +1,204 @@
 <p align="center">
-  <img src="docs/icon.svg" width="128" height="128" alt="Ikona See The Music">
+  <img src="docs/icon.svg" width="128" height="128" alt="See The Music icon">
 </p>
 
 <h1 align="center">See The Music</h1>
 
 <p align="center">
-  <b>Utwór muzyczny jako abstrakcyjny plakat do druku.</b><br>
-  See The Music słucha piosenki, liczy jej tempo, tonację, energię i nastrój, i rysuje z nich krajobraz: góry z dźwięku, słońce w najgłośniejszym momencie.
+  <b>A music track as an abstract poster to print.</b><br>
+  See The Music listens to a song, works out its tempo, key, energy and mood, and draws a landscape from them: mountains made of sound, the sun over the loudest moment.
 </p>
 
 <p align="center">
-  <a href="https://github.com/SmileyyPK/SeeTheMusic/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/SeeTheMusic?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
+  <a href="https://github.com/SmileyyPK/SeeTheMusic/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/SeeTheMusic?label=release&color=ff2a3d" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%2B%20Intel-111?logo=apple" alt="macOS">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 i 11">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/numpy-analiza-013243?logo=numpy&logoColor=white" alt="numpy">
-  <img src="https://img.shields.io/badge/druk-300%20dpi%20%2B%20SVG-ff2a3d" alt="300 dpi i SVG">
-  <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
-  <a href="https://github.com/SmileyyPK/SeeTheMusic/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/SeeTheMusic/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-blue" alt="Licencja MIT"></a>
+  <img src="https://img.shields.io/badge/numpy-analysis-013243?logo=numpy&logoColor=white" alt="numpy">
+  <img src="https://img.shields.io/badge/print-300%20dpi%20%2B%20SVG-ff2a3d" alt="300 dpi and SVG">
+  <img src="https://img.shields.io/badge/languages-English%20%7C%20Polski-555" alt="English and Polish">
+  <img src="https://img.shields.io/badge/internet-not%20needed-2ea043" alt="Works offline">
+  <a href="https://github.com/SmileyyPK/SeeTheMusic/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/SeeTheMusic/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · wszystkie moje aplikacje w jednym miejscu<br>
-  <sub>Dawniej „Pejzaż”.</sub>
+  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · all my apps in one place<br>
+  <sub>Formerly “Pejzaż”.</sub>
 </p>
 
 <p align="center">
-  <img src="docs/styles.png" alt="Ten sam utwór w czterech stylach: Auto, Noc, Papier i Neon">
+  <img src="docs/styles.png" alt="The same track in four styles: Auto, Night, Paper and Neon">
 </p>
 
 ---
 
-## W skrócie
+## At a glance
 
-| Krok | Co się dzieje |
+| Step | What happens |
 |:---:|---|
-| **1** | Przeciągasz utwór (MP3, WAV, FLAC, OGG, AIFF) do okna. Tytuł i wykonawca same się wczytują z tagów. |
-| **2** | See The Music w kilka sekund liczy **tempo, tonację, energię, jasność, dynamikę i nastrój** i pokazuje plakat. |
-| **3** | Wybierasz styl (Auto, Noc, Papier, Neon), format (A4–A2, 50×70 cm) i wariant. |
-| **4** | Zapisujesz **PNG albo PDF w 300 dpi** do drukarni albo **SVG**, który da się powiększyć do dowolnego rozmiaru. |
+| **1** | Drop a track (MP3, WAV, FLAC, OGG, AIFF) onto the window. Title and artist are read from the tags. |
+| **2** | In a few seconds See The Music works out the **tempo, key, energy, brightness, dynamics and mood** and shows the poster. |
+| **3** | Pick a style (Auto, Night, Paper, Neon), a format (A4–A2, 50×70 cm) and a variant. |
+| **4** | Save a **300 dpi PNG or PDF** for the print shop, or an **SVG** that scales to any size. |
 
-Ten sam utwór zawsze daje ten sam plakat. Wszystko liczy się na Twoim komputerze, bez internetu.
-O nowej wersji aplikacja powie sama: nad ustawieniami pojawi się pasek z przyciskiem **Pobierz**.
+The same track always gives the same poster. Everything is computed on your computer, without the internet.
+The app tells you about new versions itself: a bar with a **Download** button appears above the settings.
+The interface is in **English** by default; **Polski** can be chosen in **04 Settings**.
 
-## Spis treści
+## Contents
 
-- [Jak czytać plakat](#jak-czytać-plakat)
-- [Pobierz](#-pobierz)
-- [Pierwsze uruchomienie](#pierwsze-uruchomienie)
-- [Jak używać](#jak-używać)
-- [W terminalu](#w-terminalu)
-- [Druk](#druk)
-- [Prywatność](#prywatność)
-- [Rozwiązywanie problemów](#rozwiązywanie-problemów)
-- [Budowanie ze źródeł](#budowanie-ze-źródeł)
-- [Jak to działa (architektura)](#jak-to-działa-architektura)
-- [Wydawanie nowej wersji](#wydawanie-nowej-wersji)
-- [Odinstalowanie](#odinstalowanie)
-- [Licencja](#licencja)
+- [How to read the poster](#how-to-read-the-poster)
+- [Download](#-download)
+- [First launch](#first-launch)
+- [How to use](#how-to-use)
+- [Settings](#settings)
+- [In the terminal](#in-the-terminal)
+- [Printing](#printing)
+- [Privacy](#privacy)
+- [Troubleshooting](#troubleshooting)
+- [Build from source](#build-from-source)
+- [Architecture](#architecture)
+- [Releasing a new version](#releasing-a-new-version)
+- [Uninstall](#uninstall)
+- [License](#license)
 
-## Jak czytać plakat
+## How to read the poster
 
-| Na plakacie | Co znaczy |
+| On the poster | What it means |
 |---|---|
-| ⏱️ **Oś pozioma** | Czas utworu, od lewej do prawej. Pod grafiką są minuty i kreski co takt. |
-| ⛰️ **Warstwy gór** | Pasma częstotliwości: z tyłu wysokie tony (ostre szczyty), z przodu bas (ciężkie wzgórza). Wysokość gór w danym miejscu to głośność tego pasma w tej chwili. |
-| ☀️ **Słońce** | Stoi nad najgłośniejszym momentem utworu. Im szybsze tempo, tym większe słońce. |
-| ⭕ **Pierścienie wokół słońca** | Dynamika: im większe różnice głośności, tym więcej pierścieni. |
-| ✨ **Gwiazdy** | Jasność brzmienia: im więcej wysokich tonów, tym więcej gwiazd. |
-| 🎨 **Kolory** (styl Auto) | Tonacja wybiera odcień z koła kwintowego, więc pokrewne tonacje mają podobne kolory. Radosny nastrój rozjaśnia niebo, energia nasyca kolory, a moll przyciemnia. |
-| 🔤 **Dane na dole** | Tempo, tonacja, energia, nastrój i czas, a w stopce opis nastroju. |
+| ⏱️ **Horizontal axis** | The track's time, left to right. Under the artwork there are minutes and a tick for every bar. |
+| ⛰️ **Mountain layers** | Frequency bands: high tones at the back (sharp peaks), bass at the front (heavy hills). The height of the mountains at a point is how loud that band is at that moment. |
+| ☀️ **Sun** | Stands over the loudest moment of the track. The faster the tempo, the bigger the sun. |
+| ⭕ **Rings around the sun** | Dynamics: the bigger the differences in loudness, the more rings. |
+| ✨ **Stars** | Brightness of the sound: the more high tones, the more stars. |
+| 🎨 **Colours** (Auto style) | The key picks a hue from the circle of fifths, so related keys get similar colours. A joyful mood lightens the sky, energy saturates the colours and a minor key darkens them. |
+| 🔤 **Data at the bottom** | Tempo, key, energy, mood and length, plus a description of the mood in the footer. |
 
-**Nastrój** wynika z dwóch osi: pobudzenie (energia i tempo) oraz pozytywność (dur/moll, jasność, tempo).
+The **mood** comes from two axes: arousal (energy and tempo) and positivity (major/minor, brightness, tempo).
 
-| | jasny | ciemny |
+| | bright | dark |
 |---|---|---|
-| **pobudzony** | Radosny | Napięty |
-| **spokojny** | Spokojny | Melancholijny |
+| **aroused** | Joyful | Tense |
+| **calm** | Calm | Melancholic |
 
-## 📥 Pobierz
+## 📥 Download
 
-Gotowe wersje, bez instalowania Pythona, są w [Releases](https://github.com/SmileyyPK/SeeTheMusic/releases/latest)
-i na stronie [smileyypk.github.io](https://smileyypk.github.io):
+Ready-made builds, no Python needed, are in [Releases](https://github.com/SmileyyPK/SeeTheMusic/releases/latest)
+and on [smileyypk.github.io](https://smileyypk.github.io):
 
-| System | Plik |
+| System | File |
 |---|---|
-| macOS – Apple Silicon (M1 i nowsze) | [SeeTheMusic-macOS-AppleSilicon.zip](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-macOS-AppleSilicon.zip) |
+| macOS – Apple Silicon (M1 and newer) | [SeeTheMusic-macOS-AppleSilicon.zip](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-macOS-AppleSilicon.zip) |
 | macOS – Intel | [SeeTheMusic-macOS-Intel.zip](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-macOS-Intel.zip) |
-| Windows 10 i 11 | [SeeTheMusic-Windows.exe](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-Windows.exe) |
+| Windows 10 and 11 | [SeeTheMusic-Windows.exe](https://github.com/SmileyyPK/SeeTheMusic/releases/latest/download/SeeTheMusic-Windows.exe) |
 
-## Pierwsze uruchomienie
+## First launch
 
-1. **Ostrzeżenie systemu.** Aplikacja nie jest podpisana płatnym certyfikatem, więc za pierwszym razem:
-   na macOS **Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**, na Windowsie
-   **Więcej informacji → Uruchom mimo to**.
-2. **macOS:** rozpakuj i przeciągnij `SeeTheMusic.app` do **Aplikacji**. **Windows:** uruchom `SeeTheMusic-Windows.exe`
-   (jeden plik, bez instalatora).
-3. Przeciągnij utwór do okna albo kliknij **Wybierz plik…**.
+1. **System warning.** The app isn't signed with a paid certificate, so the first time:
+   on macOS **System Settings → Privacy & Security → Open Anyway**, on Windows
+   **More info → Run anyway**.
+2. **macOS:** unzip and drag `SeeTheMusic.app` to **Applications**. **Windows:** run `SeeTheMusic-Windows.exe`
+   (a single file, no installer).
+3. Drop a track onto the window or click **Choose file…**.
 
-## Jak używać
+## How to use
 
 <p align="center">
-  <img src="docs/screenshot.jpg" alt="Okno See The Music: po lewej utwór, ustawienia i dane, po prawej podgląd plakatu">
+  <img src="docs/screenshot.jpg" alt="See The Music window: the track, settings and data on the left, poster preview on the right">
 </p>
 
-| Sekcja | Co ustawiasz |
+| Section | What you set |
 |---|---|
-| **01 Na plakacie** | Tytuł i wykonawca (z tagów albo z nazwy pliku `Wykonawca - Tytuł.mp3`), możesz je zmienić. |
-| **02 Wygląd** | Styl: **Auto** (kolory z utworu), **Noc** (czerń i czerwień), **Papier** (jasny, jak druk na kremowym papierze), **Neon** (świecące kontury). Format: A4, A3, A2, 50×70 cm. **Inny wariant** zmienia gwiazdy i fakturę gór, a dane zostają te same. |
-| **03 Co słychać w utworze** | Tempo, tonacja, energia, jasność, dynamika, nastrój i pewność rozpoznania tonacji. |
+| **01 On the poster** | Title and artist (from tags or from a `Artist - Title.mp3` file name); you can change them. |
+| **02 Look** | Style: **Auto** (colours from the track), **Night** (black and red), **Paper** (light, like print on cream paper), **Neon** (glowing outlines). Format: A4, A3, A2, 50×70 cm. **Another variant** changes the stars and mountain texture; the data stays the same. |
+| **03 What's in the track** | Tempo, key, energy, brightness, dynamics, mood and how confident the key detection is. |
+| **04 Settings** | Interface language. |
 
-| macOS | Windows | Akcja |
+| macOS | Windows | Action |
 |---|---|---|
-| `⌘O` | `Ctrl+O` | wybierz utwór |
-| `⌘S` | `Ctrl+S` | zapisz PNG |
+| `⌘O` | `Ctrl+O` | choose a track |
+| `⌘S` | `Ctrl+S` | save PNG |
 
-Na dole okna: **SVG (wektor)**, **PDF** i **Zapisz PNG 300 dpi**.
+At the bottom of the window: **SVG (vector)**, **PDF** and **Save PNG 300 dpi**.
 
-## W terminalu
+## Settings
+
+| Setting | Options | Default |
+|---|---|---|
+| **Language** (section 04) | English, Polski | English |
+
+The language changes immediately, without a restart: the window is rebuilt and keeps the loaded track, title,
+style, format and variant. Texts on the poster (labels, key and mood names) and in the terminal follow the same
+choice. The choice is saved in `settings.json`:
+
+| System | Location |
+|---|---|
+| macOS | `~/Library/Application Support/SeeTheMusic/settings.json` |
+| Windows | `%APPDATA%\SeeTheMusic\settings.json` |
+
+## In the terminal
 
 ```bash
-python -m seethemusic utwor.mp3                                  # PNG A3 obok utworu
-python -m seethemusic utwor.mp3 -o plakat.pdf --format A2 --styl noc
-python -m seethemusic utwor.mp3 -o plakat.svg --wariant 3 --tytul "Inny tytuł"
+python -m seethemusic song.mp3                                   # A3 PNG next to the track
+python -m seethemusic song.mp3 -o poster.pdf --format A2 --style noc
+python -m seethemusic song.mp3 -o poster.svg --variant 3 --title "Another title"
 ```
 
-| Opcja | Domyślnie | Znaczenie |
+| Option | Default | Meaning |
 |---|---|---|
-| `-o`, `--wyjscie` | `<utwór> – plakat.png` | plik wynikowy: `.png`, `.pdf` albo `.svg` |
+| `-o`, `--output` | `<track> – poster.png` | output file: `.png`, `.pdf` or `.svg` |
 | `--format` | `A3` | `A4`, `A3`, `A2`, `50×70` |
-| `--styl` | `auto` | `auto`, `noc`, `papier`, `neon` |
-| `--wariant` | `0` | inne gwiazdy i faktura gór |
-| `--tytul`, `--wykonawca` | z tagów | napisy na plakacie |
+| `--style` | `auto` | `auto`, `noc` (Night), `papier` (Paper), `neon` |
+| `--variant` | `0` | different stars and mountain texture |
+| `--title`, `--artist` | from tags | text on the poster |
 
-## Druk
+The older Polish option names (`--wyjscie`, `--styl`, `--wariant`, `--tytul`, `--wykonawca`) still work.
+Output is in the language chosen in the app.
 
-| Format | Wymiary | PNG / PDF w 300 dpi |
+## Printing
+
+| Format | Size | PNG / PDF at 300 dpi |
 |---|---|---|
 | A4 | 210 × 297 mm | 2480 × 3508 px |
 | A3 | 297 × 420 mm | 3508 × 4961 px |
 | A2 | 420 × 594 mm | 4961 × 7016 px |
 | 50×70 | 500 × 700 mm | 5906 × 8268 px |
 
-- **PNG i PDF** mają zapisaną rozdzielczość 300 dpi, więc drukarnia od razu dostaje właściwy rozmiar.
-- **SVG** jest wektorowy (czcionki są osadzone w pliku): nadaje się do dowolnie dużego wydruku i do dalszej
-  edycji, np. w Inkscape albo Illustratorze.
-- Grafika ma margines, więc plakat nie wymaga spadów przy zwykłym druku.
+- **PNG and PDF** carry a 300 dpi resolution, so the print shop gets the right size straight away.
+- **SVG** is vector (fonts are embedded in the file): good for prints of any size and for further editing,
+  e.g. in Inkscape or Illustrator.
+- The artwork has a margin, so the poster needs no bleed for ordinary printing.
 
-## Prywatność
+## Privacy
 
-- 🎵 **Utwór nie opuszcza komputera.** Jest analizowany lokalnie i nigdzie nie jest wysyłany.
-- 🌐 **Jedyne połączenie: sprawdzenie aktualizacji** przy starcie. To jedno zapytanie do `api.github.com`
-  o najnowsze wydanie, bez żadnych Twoich danych. Kliknięcie numeru wersji obok nazwy sprawdza od razu.
-  Automatyczne sprawdzanie wyłączysz zmienną środowiskową `SMILEYY_NO_UPDATE_CHECK=1`.
-- 📂 See The Music nie zapisuje ustawień ani historii. Powstają tylko pliki, które sam zapiszesz.
+- 🎵 **The track never leaves your computer.** It is analysed locally and not sent anywhere.
+- 🌐 **The only connection: the update check** at startup. It's a single request to `api.github.com`
+  for the latest release, with none of your data. Clicking the version number next to the name checks right away.
+  Turn off the automatic check with the environment variable `SMILEYY_NO_UPDATE_CHECK=1`.
+- 📂 See The Music keeps no history. The only thing it stores is your language choice in `settings.json`;
+  apart from that, only the files you save yourself are created.
 
-## Rozwiązywanie problemów
+## Troubleshooting
 
-**„Nie udało się odczytać pliku”**
-- Obsługiwane są MP3, WAV, FLAC, OGG i AIFF. Plików **M4A/AAC** (np. z Apple Music) nie da się odczytać,
-  przekonwertuj je najpierw do innego formatu. Utwory chronione DRM nie są obsługiwane.
+**“Couldn't read the file”**
+- MP3, WAV, FLAC, OGG and AIFF are supported. **M4A/AAC** files (e.g. from Apple Music) can't be read;
+  convert them to another format first. DRM-protected tracks aren't supported.
 
-**Tonacja wydaje się inna, niż podaje nuty**
-- Tonacje równoległe (np. F-dur i d-moll) mają te same dźwięki, więc bywają mylone. See The Music pokazuje
-  **pewność rozpoznania**. Przy niskiej warto traktować tonację jako przybliżenie.
+**The key seems different from the sheet music**
+- Relative keys (e.g. F major and D minor) share the same notes, so they can be confused. See The Music shows
+  **how confident the detection is**. When it's low, treat the key as an approximation.
 
-**Tempo wyszło dwa razy większe albo mniejsze**
-- Przy bardzo wolnych i bardzo szybkich utworach metoda może wskazać połowę albo dwukrotność tempa. Algorytm woli
-  tempa w okolicy 120 BPM, jak większość programów do analizy muzyki.
+**The tempo came out twice as fast or half as fast**
+- With very slow and very fast tracks the method can pick half or double the tempo. The algorithm prefers
+  tempos around 120 BPM, like most music-analysis software.
 
-## Budowanie ze źródeł
+**The app is in the wrong language**
+- Change it in **04 Settings → Language**. Without a saved choice the app starts in English.
 
-**Wymagania:** Python 3.12.
+## Build from source
+
+**Requirements:** Python 3.12.
 
 ```bash
 git clone https://github.com/SmileyyPK/SeeTheMusic.git
@@ -180,77 +206,86 @@ cd SeeTheMusic
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-python -m seethemusic                   # okno
-python -m pytest                   # testy
+python -m seethemusic              # window
+python -m pytest                   # tests
 pip install pyinstaller
 python packaging/build.py          # dist/upload/SeeTheMusic-…
 ```
 
-Testy (24) generują sztuczne nagrania i sprawdzają: tempo metronomu 80–160 BPM (z dokładnością 2%), tonacje
-akordów (C-dur, a-moll, G-dur, e-moll), że głośny utwór ma większą energię i pobudzenie niż cichy, przebieg
-energii w czasie, odczyt plików i tagów, czytelny błąd dla zepsutego pliku, powtarzalność plakatu dla tego
-samego utworu, wszystkie style, mieszczenie się długich tytułów, poprawność SVG, rozmiar i 300 dpi w PNG, PDF,
-wersję w terminalu i okno aplikacji. Budowanie kończy się testem spakowanej aplikacji (także zapisu i odczytu MP3).
+The tests (127) generate synthetic recordings and check: metronome tempo 80–160 BPM (within 2%), chord keys
+(C major, A minor, G major, E minor) in both languages, that a loud track has more energy and arousal than a quiet
+one, the energy curve over time, reading files and tags, a readable error for a broken file, that the same track
+gives the same poster, every style, long titles fitting, valid SVG, size and 300 dpi in PNG and PDF, the terminal
+version and the app window, the update check, and the languages (English by default, switching to Polish rebuilds
+the window and keeps the poster, the choice is saved, every text exists in both languages with the same
+placeholders). Tests use a temporary settings folder, so they never touch your real settings. The build ends
+with a test of the packaged app (including writing and reading MP3).
 
-## Jak to działa (architektura)
+## Architecture
 
 ```
 seethemusic/
-├── analysis.py    // wczytanie dźwięku, widmo, tempo, tonacja, energia, pasma, nastrój
-├── poster.py      // plakat jako lista kształtów + rysowanie do PNG/PDF (Pillow) i SVG
-├── app.py         // okno (PySide6): przeciąganie, podgląd, ustawienia, zapis
-├── cli.py         // wersja w terminalu
-├── theme.py       // czarno-czerwony motyw okna (jak w innych moich aplikacjach)
-├── updates.py     // sprawdzanie aktualizacji (GitHub Releases)
-└── assets/        // ikona, czcionki Space Grotesk i JetBrains Mono (OFL)
+├── analysis.py    // loading audio, spectrum, tempo, key, energy, bands, mood
+├── poster.py      // poster as a list of shapes + drawing to PNG/PDF (Pillow) and SVG
+├── app.py         // window (PySide6): drag and drop, preview, settings, saving
+├── cli.py         // terminal version
+├── i18n.py        // all interface texts in English and Polish, t() and set_language()
+├── settings.py    // settings.json (language)
+├── theme.py       // black-and-red window theme (as in my other apps)
+├── updates.py     // update check (GitHub Releases)
+└── assets/        // icon, Space Grotesk and JetBrains Mono fonts (OFL)
 ```
 
-**Aktualizacje.** `updates.py` w osobnym wątku pobiera `releases/latest` z API GitHuba i porównuje numer wersji
-z tagiem, z którego zbudowano aplikację. Uruchomiona ze źródeł sprawdza tylko po kliknięciu numeru wersji.
+**Languages.** Every text shown to the user lives in `i18n.py` (`STRINGS["en"]` and `STRINGS["pl"]`) and is fetched
+with `t("key", ...)`. Changing the language in the window saves `settings.json` and rebuilds the window's contents.
 
-**Wczytanie.** [soundfile](https://github.com/bastibe/python-soundfile) (libsndfile) czyta MP3, WAV, FLAC, OGG
-i AIFF. Dźwięk jest zamieniany na mono 22 050 Hz i dzielony na ramki po 2048 próbek co 512 (ok. 43 ramki na
-sekundę). Widmo każdej ramki liczy `numpy.fft`.
+**Updates.** `updates.py` fetches `releases/latest` from the GitHub API in a separate thread and compares the version
+number with the tag the app was built from. Run from source, it only checks when you click the version number.
 
-**Tempo.** Z widma powstaje obwiednia uderzeń (*spectral flux*: o ile wzrosła energia w każdym paśmie). Jej
-autokorelacja pokazuje, co ile ramek uderzenia się powtarzają. Spośród temp 50–210 BPM wygrywa najsilniejsze,
-z lekką preferencją okolic 120 BPM, co zapobiega pomyłkom o połowę i dwa razy.
+**Loading.** [soundfile](https://github.com/bastibe/python-soundfile) (libsndfile) reads MP3, WAV, FLAC, OGG
+and AIFF. The audio is converted to mono 22,050 Hz and split into frames of 2048 samples every 512 (about 43 frames
+per second). The spectrum of every frame comes from `numpy.fft`.
 
-**Tonacja.** Energia każdego pasma widma trafia do jednego z 12 dźwięków (chroma). Ten profil jest porównywany
-z profilami tonacji dur i moll Krumhansla-Kesslera we wszystkich 12 transpozycjach. Wygrywa najlepiej
-skorelowany, a różnica do drugiego wyniku daje pewność.
+**Tempo.** The spectrum gives an onset envelope (*spectral flux*: how much the energy grew in each band). Its
+autocorrelation shows how many frames apart the beats repeat. Among tempos of 50–210 BPM the strongest wins,
+with a slight preference for around 120 BPM, which prevents half and double mistakes.
 
-**Energia i nastrój.** Energia łączy średnią głośność (RMS) z gęstością uderzeń. Jasność to środek ciężkości
-widma. Pobudzenie = 0,6 · energia + 0,4 · tempo, pozytywność = 0,45 · dur + 0,3 · jasność + 0,25 · tempo.
+**Key.** The energy of each spectrum band goes to one of the 12 pitch classes (chroma). That profile is compared
+with the Krumhansl-Kessler major and minor key profiles in all 12 transpositions. The best correlated one wins,
+and the gap to the second result gives the confidence.
 
-**Plakat.** `poster.py` buduje plakat jako listę prostych kształtów (gradient, wielokąty gór, koła, linie,
-teksty), a potem rysuje go dwa razy: przez Pillow (z nadpróbkowaniem, żeby krawędzie były gładkie) i jako SVG.
-Dzięki temu PNG, PDF i SVG wyglądają tak samo. Losowość (gwiazdy, faktura gór) ma ziarno z odcisku utworu,
-więc ten sam utwór zawsze daje ten sam plakat, a „Inny wariant” zmienia tylko ziarno.
+**Energy and mood.** Energy combines average loudness (RMS) with beat density. Brightness is the spectral
+centroid. Arousal = 0.6 · energy + 0.4 · tempo, positivity = 0.45 · major + 0.3 · brightness + 0.25 · tempo.
 
-## Wydawanie nowej wersji
+**Poster.** `poster.py` builds the poster as a list of simple shapes (gradient, mountain polygons, circles, lines,
+texts) and then draws it twice: with Pillow (supersampled for smooth edges) and as SVG. That's why PNG, PDF and
+SVG look the same. Randomness (stars, mountain texture) is seeded with the track's fingerprint, so the same track
+always gives the same poster, and “Another variant” only changes the seed.
 
-Workflow [`release.yml`](.github/workflows/release.yml) buduje wersje na macOS (Apple Silicon i Intel)
-i Windows, testuje spakowaną aplikację i publikuje pliki w Releases:
+## Releasing a new version
+
+The [`release.yml`](.github/workflows/release.yml) workflow builds macOS (Apple Silicon and Intel)
+and Windows versions, tests the packaged app and publishes the files in Releases:
 
 ```bash
-git tag v1.1.1
+git tag v1.3.0
 git push --tags
 ```
 
-## Odinstalowanie
+## Uninstall
 
-Usuń `SeeTheMusic.app` z **Aplikacji** albo plik `SeeTheMusic-Windows.exe`. See The Music nie zostawia ustawień ani plików
-poza plakatami, które zapiszesz.
+Delete `SeeTheMusic.app` from **Applications** or the `SeeTheMusic-Windows.exe` file. To remove the language
+setting too, delete the `SeeTheMusic` folder from `~/Library/Application Support` (macOS) or `%APPDATA%` (Windows).
+See The Music leaves nothing else behind except the posters you save.
 
-## Licencja
+## License
 
-[MIT](LICENSE): możesz używać, zmieniać i rozpowszechniać ten kod, jeśli zostawisz informację o autorze.
+[MIT](LICENSE): you may use, change and distribute this code as long as you keep the author notice.
 
-Czcionki [Space Grotesk](https://github.com/floriankarsten/space-grotesk) i
-[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) są na licencji SIL Open Font License
-(pliki licencji w `seethemusic/assets/fonts`).
+The [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) fonts are under the SIL Open Font License
+(license files in `seethemusic/assets/fonts`).
 
 ---
 
-<p align="center">Zrobione przez <a href="https://smileyypk.github.io">Smileyy</a> · więcej aplikacji na <a href="https://smileyypk.github.io">smileyypk.github.io</a></p>
+<p align="center">Made by <a href="https://smileyypk.github.io">Smileyy</a> · more apps at <a href="https://smileyypk.github.io">smileyypk.github.io</a></p>

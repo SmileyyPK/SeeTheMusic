@@ -11,6 +11,8 @@ from PySide6.QtGui import QColor, QFont, QFontDatabase, QIcon, QPainter, QPen
 from PySide6.QtWidgets import (QAbstractButton, QButtonGroup, QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit,
                                QPushButton, QSizePolicy, QSlider, QSpinBox, QVBoxLayout, QWidget)
 
+from .i18n import t
+
 ASSETS = Path(__file__).resolve().parent / "assets"
 
 BG = "#070708"
@@ -193,10 +195,10 @@ def update_banner(on_download: Callable[[], None], on_dismiss: Callable[[], None
     banner.label = QLabel()
     banner.label.setFont(sans(13, QFont.Bold))
     row.addWidget(banner.label, 1)
-    row.addWidget(primary_button("Pobierz", on_download))
+    row.addWidget(primary_button(t("update.download"), on_download))
     later = QPushButton("×")
     later.setCursor(Qt.PointingHandCursor)
-    later.setToolTip("Później")
+    later.setToolTip(t("update.later"))
     later.setStyleSheet(f"""
         QPushButton {{ color: {MUTED}; background: transparent; border: none; padding: 4px 8px; font-size: 16px; }}
         QPushButton:hover {{ color: {TEXT}; }}""")

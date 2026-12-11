@@ -13,6 +13,8 @@ from typing import Optional
 
 import numpy as np
 
+from .i18n import get_language, t
+
 SR = 22050
 N_FFT = 2048
 HOP = 512
@@ -21,21 +23,18 @@ FPS = SR / HOP
 NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "H"]
 NOTES_PL_MINOR = ["c", "cis", "d", "es", "e", "f", "fis", "g", "gis", "a", "b", "h"]
 NOTES_PL_MAJOR = ["C", "Des", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"]
+NOTES_EN_MINOR = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"]
+NOTES_EN_MAJOR = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
 
 # Profile tonacji Krumhansla-Kesslera (jak bardzo każdy dźwięk „pasuje” do tonacji C-dur / c-moll).
 MAJOR_PROFILE = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88])
 MINOR_PROFILE = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17])
 
-MOODS = {
-    "joyful": ("Radosny", "jasny, szybki, energiczny"),
-    "tense": ("Napięty", "energiczny, ale ciemny"),
-    "calm": ("Spokojny", "łagodny i jasny"),
-    "melancholic": ("Melancholijny", "powolny i ciemny"),
-}
+MOODS = ("joyful", "tense", "calm", "melancholic")  # nazwy i opisy: i18n "mood.<klucz>" i "mood.<klucz>.text"
 
 
 class AudioError(Exception):
-    """Pliku nie da się odczytać (czytelny opis po polsku)."""
+    """Pliku nie da się odczytać (czytelny opis w języku interfejsu)."""
 
 
 @dataclass
@@ -58,17 +57,18 @@ class Analysis:
 
     @property
     def key_name(self) -> str:
+        polish = get_language() == "pl"
         if self.minor:
-            return f"{NOTES_PL_MINOR[self.key]}-moll"
-        return f"{NOTES_PL_MAJOR[self.key]}-dur"
+            return t("key.minor", note=(NOTES_PL_MINOR if polish else NOTES_EN_MINOR)[self.key])
+        return t("key.major", note=(NOTES_PL_MAJOR if polish else NOTES_EN_MAJOR)[self.key])
 
     @property
     def mood_name(self) -> str:
-        return MOODS[self.mood][0]
+        return t(f"mood.{self.mood}")
 
     @property
     def mood_description(self) -> str:
-        return MOODS[self.mood][1]
+        return t(f"mood.{self.mood}.text")
 
     @property
     def duration_text(self) -> str:
@@ -84,9 +84,9 @@ def load(path: Path) -> np.ndarray:
     try:
         data, sr = sf.read(str(path), dtype="float32", always_2d=True)
     except Exception as error:  # soundfile zgłasza różne wyjątki dla różnych formatów
-        raise AudioError("Nie udało się odczytać pliku. Obsługiwane formaty: MP3, WAV, FLAC, OGG, AIFF.") from error
+        raise AudioError(t("audio.unreadable")) from error
     if data.size == 0:
-        raise AudioError("Plik nie zawiera dźwięku.")
+        raise AudioError(t("audio.silent"))
     mono = data.mean(axis=1)
     return resample(mono, sr, SR)
 

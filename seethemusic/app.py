@@ -13,9 +13,11 @@ from PySide6.QtGui import QDesktopServices, QFont, QKeySequence, QPixmap, QShort
 from PySide6.QtWidgets import (QApplication, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QScrollArea,
                                QSizePolicy, QVBoxLayout, QWidget)
 
-from . import APP_NAME, REPO, __version__, theme, updates
+from . import APP_NAME, REPO, __version__, i18n, theme, updates
 from .analysis import Analysis, AudioError, analyze_file, read_tags
+from .i18n import t
 from .poster import FORMATS, STYLES, build, export, render_image, size_px
+from .settings import Settings
 from .theme import BG, BG_2, DIM, ERROR_TEXT, LINE, LINE_2, MUTED, PANEL, RED, TEXT, Section, Segments
 
 AUDIO = "*.mp3 *.wav *.flac *.ogg *.oga *.aif *.aiff"
@@ -37,16 +39,16 @@ class DropZone(QFrame):
         col = QVBoxLayout(self)
         col.setContentsMargins(18, 18, 18, 18)
         col.setSpacing(8)
-        self.title = QLabel("Przeciągnij tu utwór")
+        self.title = QLabel(t("drop.title"))
         self.title.setFont(theme.sans(17, QFont.Bold))
         self.title.setAlignment(Qt.AlignCenter)
         col.addWidget(self.title)
-        hint = QLabel("MP3, WAV, FLAC, OGG albo AIFF")
+        hint = QLabel(t("drop.hint"))
         hint.setFont(theme.mono(11))
         hint.setStyleSheet(f"color: {DIM};")
         hint.setAlignment(Qt.AlignCenter)
         col.addWidget(hint)
-        button = theme.ghost_button("Wybierz plik…", on_pick)
+        button = theme.ghost_button(t("drop.pick"), on_pick)
         col.addWidget(button, 0, Qt.AlignHCenter)
 
     def set_active(self, active: bool) -> None:
@@ -86,9 +88,12 @@ class Preview(QLabel):
 
 
 class MainWindow(QWidget):
-    def __init__(self) -> None:
+    def __init__(self, settings: Optional[Settings] = None) -> None:
         super().__init__()
-        self.setWindowTitle("See The Music – plakat z muzyki")
+        # bez podanych ustawień okno nie czyta ani nie zapisuje pliku (np. w testach)
+        self.settings = settings or Settings(language=i18n.get_language())
+        self.save_settings = settings is not None
+        self.setWindowTitle(t("window.title"))
         self.setWindowIcon(theme.app_icon())
         self.resize(1180, 820)
         self.setMinimumSize(980, 700)
@@ -105,42 +110,86 @@ class MainWindow(QWidget):
         self.bridge.update_checked.connect(self._update_checked)
         self.update_release: Optional[updates.Release] = None
 
-        root = QVBoxLayout(self)
-        root.setContentsMargins(0, 0, 0, 0)
-        root.setSpacing(0)
-        body = QHBoxLayout()
-        body.setSpacing(0)
-        body.addWidget(self._side())
-        self.preview = Preview()
-        self.preview.setText("Tu pojawi się plakat")
-        self.preview.setFont(theme.sans(15))
-        body.addWidget(self.preview, 1)
-        root.addLayout(body, 1)
-        root.addWidget(self._footer())
+        self.root = QVBoxLayout(self)
+        self.root.setContentsMargins(0, 0, 0, 0)
+        self.root.setSpacing(0)
+        self.content: Optional[QWidget] = None
+        self._build()
         for key, action in (("Ctrl+O", self.pick_file), ("Ctrl+S", lambda: self.save("png"))):
             QShortcut(QKeySequence(key), self, activated=action)
         self._update_controls()
         if updates.auto_check_allowed():
             QTimer.singleShot(3000, self.check_updates)
 
+    def _build(self) -> None:
+        """Buduje całą zawartość okna w bieżącym języku (po zmianie języka – od nowa)."""
+        self.content = QWidget()
+        col = QVBoxLayout(self.content)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(0)
+        body = QHBoxLayout()
+        body.setSpacing(0)
+        body.addWidget(self._side())
+        self.preview = Preview()
+        self.preview.setText(t("preview.empty"))
+        self.preview.setFont(theme.sans(15))
+        body.addWidget(self.preview, 1)
+        col.addLayout(body, 1)
+        col.addWidget(self._footer())
+        self.root.addWidget(self.content)
+
+    # ---------- język ----------
+
+    def set_language(self, code: str) -> None:
+        """Przełącza język, zapisuje wybór i od razu przebudowuje okno, zachowując utwór i ustawienia plakatu."""
+        if code == i18n.get_language():
+            return
+        i18n.set_language(code)
+        self.settings.language = i18n.get_language()
+        if self.save_settings:
+            self.settings.save()
+        title, artist = self.title_field.text(), self.artist_field.text()
+        banner = self.update_banner.isVisible()
+        old = self.content
+        self.root.removeWidget(old)
+        old.hide()
+        old.deleteLater()
+        self._build()
+        self.setWindowTitle(t("window.title"))
+        for field, text in ((self.title_field, title), (self.artist_field, artist)):
+            field.blockSignals(True)
+            field.setText(text)
+            field.blockSignals(False)
+        if self.variant:
+            self.variant_label.setText(t("variant.label", n=self.variant + 1))
+        if self.update_release and banner:
+            self.update_banner.label.setText(t("update.banner", version=self.update_release.version))
+            self.update_banner.show()
+        if self.analysis is not None and self.path is not None:
+            self.drop.title.setText(self.path.name)
+            self._show_stats(self.analysis)
+            self._status(f"{self.path.name} · {self.analysis.duration_text}")
+        self._update_controls()
+        self.render_preview()
+
     # ---------- aktualizacje ----------
 
     def check_updates(self, manual: bool = False) -> None:
         if manual:
-            self._status("Sprawdzam aktualizacje…")
+            self._status(t("update.checking"))
         updates.check_in_background(REPO, APP_NAME, __version__,
                                     lambda found, error: self.bridge.update_checked.emit(found, error, manual))
 
     def _update_checked(self, found: Optional[updates.Release], error: Optional[str], manual: bool) -> None:
         if found:
             self.update_release = found
-            self.update_banner.label.setText(f"Nowa wersja {found.version} jest gotowa")
+            self.update_banner.label.setText(t("update.banner", version=found.version))
             self.update_banner.show()
         if manual:
             if found:
-                self._status(f"Jest nowa wersja {found.version}")
+                self._status(t("update.available", version=found.version))
             else:
-                self._status(error or f"Masz najnowszą wersję ({__version__})", error=bool(error))
+                self._status(error or t("update.latest", version=__version__), error=bool(error))
 
     def _download_update(self) -> None:
         if self.update_release:
@@ -166,26 +215,26 @@ class MainWindow(QWidget):
                                       on_subtitle=lambda: self.check_updates(manual=True)))
         self.update_banner = theme.update_banner(self._download_update, lambda: self.update_banner.hide())
         col.addWidget(self.update_banner)
-        col.addWidget(theme.page_title("Plakat z muzyki", "Tempo, tonacja i energia utworu jako krajobraz do druku."))
+        col.addWidget(theme.page_title(t("page.title"), t("page.subtitle")))
         self.drop = DropZone(self.pick_file)
         col.addWidget(self.drop)
 
-        s = Section("01", "Na plakacie")
-        self.title_field = theme.text_field("", "Tytuł utworu", lambda _v: self.render_preview())
-        self.artist_field = theme.text_field("", "Wykonawca", lambda _v: self.render_preview())
+        s = Section("01", t("section.poster"))
+        self.title_field = theme.text_field("", t("field.title"), lambda _v: self.render_preview())
+        self.artist_field = theme.text_field("", t("field.artist"), lambda _v: self.render_preview())
         s.add(theme.padded(self.title_field, 10, 6))
         s.add(theme.padded(self.artist_field, 6, 10))
         col.addWidget(s)
 
-        s = Section("02", "Wygląd")
-        self.style_segments = Segments([(k, v.split(" ")[0]) for k, v in STYLES.items()], self.style, fill=True)
+        s = Section("02", t("section.look"))
+        self.style_segments = Segments([(k, t(f"style.{k}").split(" ")[0]) for k in STYLES], self.style, fill=True)
         self.style_segments.changed.connect(self._set_style)
         s.add(theme.padded(self.style_segments, 10, 10))
         self.format_box = theme.menu_field([(k, f"{k}  ({w}×{h} mm)") for k, (w, h) in FORMATS.items()],
                                            self.format, self._set_format)
-        s.add_row("Format", self.format_box)
-        self.variant_button = theme.ghost_button("🎲  Inny wariant", self._next_variant, compact=True)
-        self.variant_label = theme.mono_label("Wariant 1", DIM)
+        s.add_row(t("row.format"), self.format_box)
+        self.variant_button = theme.ghost_button(t("variant.next"), self._next_variant, compact=True)
+        self.variant_label = theme.mono_label(t("variant.label", n=1), DIM)
         box = QWidget()
         lay = QHBoxLayout(box)
         lay.setContentsMargins(0, 0, 0, 0)
@@ -195,15 +244,15 @@ class MainWindow(QWidget):
         s.add(theme.padded(box, 10, 10))
         col.addWidget(s)
 
-        s = Section("03", "Co słychać w utworze")
+        s = Section("03", t("section.sound"))
         grid_box = QWidget()
         grid = QGridLayout(grid_box)
         grid.setContentsMargins(0, 10, 0, 10)
         grid.setHorizontalSpacing(16)
         grid.setVerticalSpacing(12)
         self.stats: dict[str, QLabel] = {}
-        for i, (key, label) in enumerate([("tempo", "Tempo"), ("key", "Tonacja"), ("energy", "Energia"),
-                                          ("brightness", "Jasność"), ("dynamics", "Dynamika"), ("mood", "Nastrój")]):
+        for i, (key, label) in enumerate([(k, t(f"stat.{k}")) for k in
+                                          ("tempo", "key", "energy", "brightness", "dynamics", "mood")]):
             cell = QVBoxLayout()
             cell.setSpacing(2)
             cell.addWidget(theme.mono_label(label, DIM, 10))
@@ -213,8 +262,13 @@ class MainWindow(QWidget):
             self.stats[key] = value
             grid.addLayout(cell, i // 2, i % 2)
         s.add(grid_box)
-        self.mood_note = theme.note("Wybierz utwór, a See The Music policzy jego tempo, tonację, energię i nastrój.")
+        self.mood_note = theme.note(t("note.empty"))
         s.add(theme.padded(self.mood_note, 10, 10))
+        col.addWidget(s)
+
+        s = Section("04", t("section.settings"))
+        self.language_box = theme.menu_field(list(i18n.LANGUAGES.items()), i18n.get_language(), self.set_language)
+        s.add_row(t("row.language"), self.language_box)
         col.addWidget(s)
         col.addStretch(1)
         scroll.setWidget(inner)
@@ -226,13 +280,13 @@ class MainWindow(QWidget):
     def _footer(self) -> QWidget:
         bar, lay = theme.footer_bar()
         lay.addWidget(theme.dot())
-        self.status = QLabel("Gotowy")
+        self.status = QLabel(t("status.ready"))
         self.status.setFont(theme.mono(11))
         self.status.setStyleSheet(f"color: {MUTED};")
         lay.addWidget(self.status, 1)
-        self.save_buttons = [theme.ghost_button("SVG (wektor)", lambda: self.save("svg")),
-                             theme.ghost_button("PDF", lambda: self.save("pdf")),
-                             theme.primary_button("Zapisz PNG 300 dpi", lambda: self.save("png"))]
+        self.save_buttons = [theme.ghost_button(t("save.svg"), lambda: self.save("svg")),
+                             theme.ghost_button(t("save.pdf"), lambda: self.save("pdf")),
+                             theme.primary_button(t("save.png"), lambda: self.save("png"))]
         for button in self.save_buttons:
             lay.addWidget(button)
         return bar
@@ -254,12 +308,12 @@ class MainWindow(QWidget):
             self.open(Path(urls[0].toLocalFile()))
 
     def pick_file(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "Wybierz utwór", "", f"Muzyka ({AUDIO});;Wszystkie pliki (*)")
+        path, _ = QFileDialog.getOpenFileName(self, t("dialog.pick"), "", t("dialog.music_filter", patterns=AUDIO))
         if path:
             self.open(Path(path))
 
     def open(self, path: Path) -> None:
-        self._status(f"Analizuję {path.name}…")
+        self._status(t("status.analyzing", name=path.name))
         self.drop.title.setText(path.name)
 
         def work() -> None:
@@ -269,7 +323,7 @@ class MainWindow(QWidget):
             except AudioError as error:
                 self.bridge.failed.emit(str(error))
             except Exception as error:  # nie chcemy, żeby nietypowy plik zamknął program
-                self.bridge.failed.emit(f"Nie udało się przeanalizować pliku ({type(error).__name__}).")
+                self.bridge.failed.emit(t("error.analysis", error=type(error).__name__))
         threading.Thread(target=work, daemon=True).start()
 
     def _analyzed(self, path, analysis: Analysis, tags) -> None:
@@ -280,21 +334,23 @@ class MainWindow(QWidget):
         self.artist_field.setText(tags.artist)
         self.title_field.blockSignals(False)
         self.artist_field.blockSignals(False)
-        a = analysis
+        self._show_stats(analysis)
+        self._status(f"{path.name} · {analysis.duration_text}")
+        self._update_controls()
+        self.render_preview()
+
+    def _show_stats(self, a: Analysis) -> None:
         self.stats["tempo"].setText(f"{a.tempo:.0f} BPM")
         self.stats["key"].setText(a.key_name)
         self.stats["energy"].setText(f"{round(a.energy * 100)}%")
         self.stats["brightness"].setText(f"{round(a.brightness * 100)}%")
         self.stats["dynamics"].setText(f"{round(a.dynamics * 100)}%")
         self.stats["mood"].setText(a.mood_name)
-        self.mood_note.setText(f"{a.mood_name}: {a.mood_description}. Czas {a.duration_text}. "
-                               f"Pewność tonacji {round(a.key_confidence * 100)}%.")
-        self._status(f"{path.name} · {a.duration_text}")
-        self._update_controls()
-        self.render_preview()
+        self.mood_note.setText(t("note.analysis", mood=a.mood_name, description=a.mood_description,
+                                 duration=a.duration_text, confidence=round(a.key_confidence * 100)))
 
     def _failed(self, message: str) -> None:
-        self.drop.title.setText("Przeciągnij tu utwór")
+        self.drop.title.setText(t("drop.title"))
         self._status(message, error=True)
 
     # ---------- plakat ----------
@@ -309,7 +365,7 @@ class MainWindow(QWidget):
 
     def _next_variant(self) -> None:
         self.variant += 1
-        self.variant_label.setText(f"Wariant {self.variant + 1}")
+        self.variant_label.setText(t("variant.label", n=self.variant + 1))
         self.render_preview()
 
     def scene(self):
@@ -327,26 +383,26 @@ class MainWindow(QWidget):
     def save(self, kind: str) -> None:
         if self.analysis is None:
             return
-        title = self.title_field.text().strip() or (self.path.stem if self.path else "plakat")
-        safe = "".join(c for c in title if c not in '\\/:*?"<>|').strip() or "plakat"
-        start = str((self.path.parent if self.path else Path.home()) / f"{safe} – plakat.{kind}")
-        filters = {"png": "Obraz PNG (*.png)", "pdf": "Dokument PDF (*.pdf)", "svg": "Grafika wektorowa SVG (*.svg)"}
-        path, _ = QFileDialog.getSaveFileName(self, "Zapisz plakat", start, filters[kind])
+        poster = t("file.poster")
+        title = self.title_field.text().strip() or (self.path.stem if self.path else poster)
+        safe = "".join(c for c in title if c not in '\\/:*?"<>|').strip() or poster
+        start = str((self.path.parent if self.path else Path.home()) / f"{safe} – {poster}.{kind}")
+        path, _ = QFileDialog.getSaveFileName(self, t("dialog.save"), start, t(f"filter.{kind}"))
         if not path:
             return
         target = Path(path)
         if target.suffix.lower() != f".{kind}":
             target = target.with_suffix(f".{kind}")
         scene, fmt = self.scene(), self.format
-        self._status(f"Zapisuję {target.name}…")
+        self._status(t("status.saving", name=target.name))
 
         def work() -> None:
             try:
                 export(scene, target, fmt)
-                self.bridge.saved.emit(f"Zapisano {target.name} ({fmt}, 300 dpi)" if kind != "svg"
-                                       else f"Zapisano {target.name} (wektor)")
+                self.bridge.saved.emit(t("status.saved", name=target.name, format=fmt) if kind != "svg"
+                                       else t("status.saved_vector", name=target.name))
             except OSError as error:
-                self.bridge.failed.emit(f"Nie udało się zapisać: {error}")
+                self.bridge.failed.emit(t("error.save", error=error))
         threading.Thread(target=work, daemon=True).start()
 
     # ---------- drobiazgi ----------
@@ -364,9 +420,11 @@ class MainWindow(QWidget):
 def run(argv: Optional[list[str]] = None) -> int:
     qt = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
     qt.setApplicationName("See The Music")
+    settings = Settings.load()  # bez zapisanego wyboru: angielski
+    i18n.set_language(settings.language)
     theme.apply(qt)
     qt.setWindowIcon(theme.app_icon())
-    window = MainWindow()
+    window = MainWindow(settings)
     window.show()
     files = [a for a in (argv or sys.argv)[1:] if Path(a).is_file()]
     if files:  # np. „Otwórz za pomocą” albo przeciągnięcie na ikonę

@@ -22,6 +22,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from .analysis import Analysis
+from .i18n import t as tr  # „t” to w tym pliku zmienna (0–1)
 
 FONTS = Path(__file__).resolve().parent / "assets" / "fonts"
 FONT_FILES = {"bold": "SpaceGrotesk-Bold.ttf", "medium": "SpaceGrotesk-Medium.ttf", "mono": "JetBrainsMono-Medium.ttf"}
@@ -33,7 +34,7 @@ FORMATS = {  # nazwa → (szerokość, wysokość) w mm
     "A2": (420, 594),
     "50×70": (500, 700),
 }
-STYLES = {"auto": "Auto (z utworu)", "noc": "Noc", "papier": "Papier", "neon": "Neon"}
+STYLES = ("auto", "noc", "papier", "neon")  # nazwy: i18n "style.<klucz>"
 DPI = 300
 
 
@@ -297,14 +298,15 @@ def build(a: Analysis, title: str, artist: str, width: float, height: float, sty
 
     # Tytuł, wykonawca i dane.
     top = H * 0.70 + H * 0.06
-    title_text = title or "Bez tytułu"
+    title_text = title or tr("poster.untitled")
     size = fit_size(title_text, "bold", W * 0.085, art_w)
     scene.add(Text(art_x, top + size * 0.8, ellipsize(title_text, "bold", size, art_w), "bold", size, p.ink))
     y = top + size * 0.8 + W * 0.05
     if artist:
         scene.add(Text(art_x, y, ellipsize(artist, "medium", W * 0.034, art_w), "medium", W * 0.034, p.muted))
-    stats = [("Tempo", f"{a.tempo:.0f} BPM"), ("Tonacja", a.key_name), ("Energia", f"{round(a.energy * 100)}%"),
-             ("Nastrój", a.mood_name), ("Czas", a.duration_text)]
+    stats = [(tr("stat.tempo"), f"{a.tempo:.0f} BPM"), (tr("stat.key"), a.key_name),
+             (tr("stat.energy"), f"{round(a.energy * 100)}%"), (tr("stat.mood"), a.mood_name),
+             (tr("stat.time"), a.duration_text)]
     stat_y = H - m - H * 0.035
     col = art_w / len(stats)
     scene.add(Line([(art_x, stat_y - H * 0.05), (art_x + art_w, stat_y - H * 0.05)], p.accent, W * 0.0018))
@@ -313,7 +315,7 @@ def build(a: Analysis, title: str, artist: str, width: float, height: float, sty
         scene.add(Text(x, stat_y - H * 0.022, label.upper(), "mono", W * 0.0135, p.muted, spacing=0.12))
         vsize = fit_size(value, "bold", W * 0.03, col - W * 0.012)
         scene.add(Text(x, stat_y + H * 0.008, value, "bold", vsize, p.ink))
-    scene.add(Text(art_x, H - m * 0.45, "SEE THE MUSIC · PLAKAT Z MUZYKI", "mono", W * 0.0105, p.muted, spacing=0.14))
+    scene.add(Text(art_x, H - m * 0.45, tr("poster.footer"), "mono", W * 0.0105, p.muted, spacing=0.14))
     scene.add(Text(art_x + art_w, H - m * 0.45, a.mood_description.upper(), "mono", W * 0.0105, p.accent,
                    anchor="end", spacing=0.14))
     return scene

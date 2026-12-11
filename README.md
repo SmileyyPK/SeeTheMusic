@@ -137,6 +137,10 @@ choice. The choice is saved in `settings.json`:
 | macOS | `~/Library/Application Support/SeeTheMusic/settings.json` |
 | Windows | `%APPDATA%\SeeTheMusic\settings.json` |
 
+**Started from [SmileyyHub](https://github.com/SmileyyPK/SmileyyHub).** The hub passes `--language en|pl`
+(saved like the switch in section 04) and, for **Open full settings**, `--settings`: the side panel scrolls to
+**Settings** and the card flashes red. These two always open the window, never the terminal mode.
+
 ## In the terminal
 
 ```bash

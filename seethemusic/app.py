@@ -13,7 +13,7 @@ from PySide6.QtGui import QDesktopServices, QFont, QKeySequence, QPixmap, QShort
 from PySide6.QtWidgets import (QApplication, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QScrollArea,
                                QSizePolicy, QVBoxLayout, QWidget)
 
-from . import APP_NAME, REPO, __version__, i18n, theme, updates
+from . import APP_NAME, REPO, __version__, i18n, selfupdate, theme, updates
 from .analysis import Analysis, AudioError, analyze_file, read_tags
 from .i18n import t
 from .poster import FORMATS, STYLES, build, export, render_image, size_px
@@ -29,6 +29,7 @@ class Bridge(QObject):
     failed = Signal(str)
     saved = Signal(str)
     update_checked = Signal(object, object, bool)  # Release | None, błąd | None, ręcznie?
+    self_update = Signal(str, str)  # "status" / "failed" / "quit", tekst
 
 
 class DropZone(QFrame):
@@ -108,6 +109,8 @@ class MainWindow(QWidget):
         self.bridge.failed.connect(self._failed)
         self.bridge.saved.connect(lambda text: self._status(text))
         self.bridge.update_checked.connect(self._update_checked)
+        self.bridge.self_update.connect(self._self_update_event)
+        selfupdate.language = i18n.get_language
         self.update_release: Optional[updates.Release] = None
 
         self.root = QVBoxLayout(self)
@@ -210,9 +213,25 @@ class MainWindow(QWidget):
                 self._status(error or t("update.latest", version=__version__), error=bool(error))
 
     def _download_update(self) -> None:
-        if self.update_release:
-            QDesktopServices.openUrl(QUrl(self.update_release.download_url))
-        self.update_banner.hide()
+        """Pobiera nową wersję, podmienia aplikację i uruchamia ją ponownie (bez możliwości: przeglądarka)."""
+        if not self.update_release:
+            return
+        emit = self.bridge.self_update.emit
+        started = selfupdate.update_or_open(self.update_release, lambda url: QDesktopServices.openUrl(QUrl(url)),
+                                            lambda text: emit("status", text), lambda: emit("quit", ""),
+                                            on_failed=lambda text: emit("failed", text))
+        if started:
+            self.update_banner.button.setEnabled(False)
+        else:
+            self.update_banner.hide()
+
+    def _self_update_event(self, kind: str, text: str) -> None:
+        if kind == "quit":
+            QApplication.quit()
+            return
+        self.update_banner.label.setText(text)
+        if kind == "failed":
+            self.update_banner.button.setEnabled(True)
 
     # ---------- panel boczny ----------
 

@@ -43,7 +43,7 @@
 | **4** | Save a **300 dpi PNG or PDF** for the print shop, or an **SVG** that scales to any size. |
 
 The same track always gives the same poster. Everything is computed on your computer, without the internet.
-The app tells you about new versions itself: a bar with a **Download** button appears above the settings.
+The app tells you about new versions itself: a bar with an **Update now** button appears above the settings. One click downloads the new version, checks it, replaces the app and opens it again.
 The interface is in **English** by default; **Polski** can be chosen in **04 Settings**.
 
 ## Contents
@@ -237,6 +237,7 @@ seethemusic/
 ├── settings.py    // settings.json (language)
 ├── theme.py       // black-and-red window theme (as in my other apps)
 ├── updates.py     // update check (GitHub Releases)
+├── selfupdate.py  // one-click update: verified download, swap after quitting, restart
 └── assets/        // icon, Space Grotesk and JetBrains Mono fonts (OFL)
 ```
 
